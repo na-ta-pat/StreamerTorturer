@@ -64,6 +64,7 @@ public class GameManager: MonoBehaviour{
     }
     public void _re(){ // back to the first room
         map.currentRoom.gameObject.SetActive(false);
+        map.ResetRooms(); // trapped doors open, resetOnDeath rooms as at the start
         initRoom.gameObject.SetActive(true);
         map.currentRoom = initRoom;
         summondb.NewRoom();
