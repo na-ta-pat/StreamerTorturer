@@ -44,7 +44,7 @@ public class GameManager: MonoBehaviour{
     }
     void Start(){
         soundPlayer = FindFirstObjectByType<SoundPlayer>();
-        player.diedFunc = _re; // the player died: back to the first room
+        Player.died = _re; // the player died: back to the first room
         _Connect(); // chat connects once, when the game starts
     }
     void Update(){
@@ -64,7 +64,6 @@ public class GameManager: MonoBehaviour{
     }
     public void _re(){ // back to the first room
         map.currentRoom.gameObject.SetActive(false);
-        map.ResetRooms(); // trapped doors open, resetOnDeath rooms as at the start
         initRoom.gameObject.SetActive(true);
         map.currentRoom = initRoom;
         summondb.NewRoom();

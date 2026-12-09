@@ -115,9 +115,8 @@ public class Player : Character
         UpdateAnim();
     }
     void TryAttack(HoldingWeapons hand, ControllerButton button){
-        var charge = WeaponCharge.Check(this, hand, button); // charge skills (AI/WeaponCharge.cs)
-        if(charge==Charge.Fired){ForceAnim(hand);return;}
-        if(charge==Charge.Held)return;
+        if(hand.fired){hand.fired = false; ForceAnim(hand);}
+        if(WeaponCharge.Blocks(this, hand, button))return; // charge skills (AI/WeaponCharge.cs)
         if(!hand.isUsable || !button.isPressed)return;
         ForceAttack(hand);
     }
@@ -134,10 +133,9 @@ public class Player : Character
         transform.position = roomEntryPos;
         currentAnim = null;
     }
-    protected override void Died(){
+    void Died(){
         HP = maxHP; //test
         transform.position = roomEntryPos = new Vector2(0,0);
-        base.Died();
     }
 
     void UpdateAnim(){

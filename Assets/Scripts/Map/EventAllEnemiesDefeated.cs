@@ -4,8 +4,6 @@ using UnityEngine.Events;
 public class EventAllEnemiesDefeated : MonoBehaviour
 {
     public UnityEvent onAllEnemiesDefeated;
-    [Tooltip("On: every door in its room opens too (not locked ones)")]
-    public bool openAllDoors;
     Enemy alive;
 
 
@@ -14,9 +12,6 @@ public class EventAllEnemiesDefeated : MonoBehaviour
         if (IsConditionTrue())
         {
             onAllEnemiesDefeated?.Invoke();
-            if(openAllDoors)
-                foreach(var d in GetComponentInParent<DungeonRoom>().GetComponentsInChildren<Door>())
-                    if(!d.isOpen && !Lock.IsLocked(d.keyId))d.OpenDoor();
             PathFinding.Invalidate(); // doors opened
             print("ALL ENEMIES DEFEATED!");
             SoundPlayer.PlaySound(SoundPlayer.instance.sd_door_open);
@@ -24,7 +19,7 @@ public class EventAllEnemiesDefeated : MonoBehaviour
         }
     }
 
-    public bool IsConditionTrue()
+    bool IsConditionTrue()
     {
         if(alive!=null && alive.isActiveAndEnabled)return false;
         alive = FindAnyObjectByType<Enemy>(); // also finds newly summoned enemies
