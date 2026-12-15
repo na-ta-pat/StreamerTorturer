@@ -32,7 +32,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7819803953397880963}
   - {fileID: 3335555954987320801}
   - {fileID: 3772263756911268705}
   m_Father: {fileID: 0}
@@ -51,7 +50,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spawnRangeFromPlayer: 3
   FPS: 60
-  player: {fileID: 2784948968458531030}
+  player: {fileID: 0}
+  players: []
   ui: {fileID: 0}
   mockEnemy: {fileID: -3545723490419382258, guid: c8b5a82a13f869e3f8ceef95fac86bb2, type: 3}
   controller: {fileID: 4458195561652256007}
@@ -75,6 +75,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4683cd09a9b39ac9f94a2756de2a0a20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  control: 0
+  pad: 0
   movement: {x: 0, y: 0}
   looking: {x: 0, y: 0}
   attack: 0
@@ -85,6 +87,10 @@ MonoBehaviour:
   attackLeft:
     _isPressed: 0
   attackRight:
+    _isPressed: 0
+  throwHold:
+    _isPressed: 0
+  map:
     _isPressed: 0
 --- !u!114 &3272017860788775202
 MonoBehaviour:
@@ -100,6 +106,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentRoom: {fileID: 0}
   allRooms:
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -158,7 +166,7 @@ MonoBehaviour:
   oauth: 
   username: 
   channel: 
-  connectIRCOnStart: 1
+  connectIRCOnStart: 0
   joinChannelOnStart: 0
   dontDestroyOnLoad: 0
   showIRCDebug: 0
@@ -212,228 +220,94 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   summondb:
+    spawnSkill:
+      chatType: 0
+      cooldown: 5
+      needsEnemies: 1
+    summonQ: []
     summonableEnemy:
     - {fileID: -3545723490419382258, guid: a2ea448f373683648a767f774dbc6492, type: 3}
     - {fileID: -3545723490419382258, guid: 15d858b2589fdec46b6cfbf50c2a0ab2, type: 3}
     - {fileID: -3545723490419382258, guid: ddd3d7a20b7c6e342bccf9d79e106e96, type: 3}
     limitPerPlayer: 10
-    spawnSkill:
-      chatType: 0
-      cooldown: 5
-    summonQ: []
     unlocked: []
-  sampleTwitchChatter:
-    login: 
-    channel: 
-    message: 
-    tags:
-      colorHex: 
-      displayName: 
-      channelId: 
-      userId: 
-      badges: []
-      emotes: []
+    potion:
+      spawnSkill:
+        chatType: 5
+        cooldown: 5
+        needsEnemies: 0
+      summonQ: []
+      potions: []
+      potionsPerRoom: 3
+    potions: []
+    berserk:
+      chatType: 6
+      cooldown: 60
+      needsEnemies: 0
+      buff:
+        type: 128
+        duration: 15
+        power: 1
+        isStackable: 0
+        effect: {fileID: 0}
+      fullHPDamage: 2
+      noHPDamage: 4
+      color: {r: 1, g: 0, b: 0, a: 0.5}
+    invincible:
+      chatType: 7
+      cooldown: 60
+      needsEnemies: 0
+      buff:
+        type: 256
+        duration: 10
+        power: 1
+        isStackable: 0
+        effect: {fileID: 0}
+    magicShield:
+      chatType: 8
+      cooldown: 5
+      needsEnemies: 0
+      buff:
+        type: 512
+        duration: 5
+        power: 1
+        isStackable: 0
+        effect: {fileID: 0}
+    physicalShield:
+      chatType: 9
+      cooldown: 5
+      needsEnemies: 0
+      buff:
+        type: 1024
+        duration: 15
+        power: 1
+        isStackable: 0
+        effect: {fileID: 0}
+    floating:
+      chatType: 11
+      cooldown: 5
+      needsEnemies: 0
+      buff:
+        type: 2048
+        duration: 10
+        power: 1
+        isStackable: 0
+        effect: {fileID: 0}
+      height: 1
+      riseTime: 1
+      friction: 0.2
+    earthquake:
+      chatType: 10
+      cooldown: 5
+      needsEnemies: 0
+      buff:
+        type: 0
+        duration: 1
+        power: 1
+        isStackable: 0
+        effect: {fileID: 0}
+      knockback: 6
+      shakes: 30
+      shakeTime: 1.5
   channel: 
   irc: {fileID: 3267830954620549117}
---- !u!1001 &927695651700465332
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 6011732181538676699}
-    m_Modifications:
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: _maxHP
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: lWeapon.weapon
-      value: 
-      objectReference: {fileID: 11400000, guid: d2277c064cbf6a122bfc82b924396450, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: rWeapon.weapon
-      value: 
-      objectReference: {fileID: 11400000, guid: d2277c064cbf6a122bfc82b924396450, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerSpear.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerSpear.Array.data[0]
-      value: 
-      objectReference: {fileID: 7400000, guid: 76e7bf08e97d43849b077d9f7bb80bf8, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerSpear.Array.data[1]
-      value: 
-      objectReference: {fileID: 7400000, guid: 4e2a188b1107e54469bdf41a1d887018, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerSpear.Array.data[2]
-      value: 
-      objectReference: {fileID: 7400000, guid: edbd9396ffdacce429cb96c9b0924fff, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerSpear.Array.data[3]
-      value: 
-      objectReference: {fileID: 7400000, guid: 52a9449e5d568074387e0422eb0af924, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerIdleWater.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerWalkWater.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerIdleWater.Array.data[0]
-      value: 
-      objectReference: {fileID: 7400000, guid: 1907c87ed61e0b840ad6127e03d9b615, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerIdleWater.Array.data[1]
-      value: 
-      objectReference: {fileID: 7400000, guid: 670fe65260cd3e34aa32de04820b5e9c, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerIdleWater.Array.data[2]
-      value: 
-      objectReference: {fileID: 7400000, guid: fe4913259966c7945bdadf39f45cf316, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerIdleWater.Array.data[3]
-      value: 
-      objectReference: {fileID: 7400000, guid: 783bf49480ac65f489fae74e9c239737, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerWalkWater.Array.data[0]
-      value: 
-      objectReference: {fileID: 7400000, guid: 4dc84b0caed644f4cb16fc027682e42d, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerWalkWater.Array.data[1]
-      value: 
-      objectReference: {fileID: 7400000, guid: fdbb68f9fc14626499c22db1be9a045b, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerWalkWater.Array.data[2]
-      value: 
-      objectReference: {fileID: 7400000, guid: 1451cb21453f1b44d8edc460a570308e, type: 2}
-    - target: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: playerWalkWater.Array.data[3]
-      value: 
-      objectReference: {fileID: 7400000, guid: f763cd3c599f488448c2859164540ff9, type: 2}
-    - target: {fileID: 6942949753726305847, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6942949753726305847, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6942949753726305847, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6942949753726305847, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6942949753726305847, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6942949753726305847, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6942949753726305847, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6942949753726305847, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6942949753726305847, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6942949753726305847, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8288280196338894706, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: m_Name
-      value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 8288280196338894706, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8288280196338894706, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6126253873170303355}
-  m_SourcePrefab: {fileID: 100100000, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
---- !u!114 &2784948968458531030 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3060747985081626210, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-  m_PrefabInstance: {fileID: 927695651700465332}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9212733898241907142}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbb769701542e3788b70d0d794a730c6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &7819803953397880963 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6942949753726305847, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-  m_PrefabInstance: {fileID: 927695651700465332}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &9212733898241907142 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8288280196338894706, guid: b5a335dc7c69c40baa7177c04f0cd234, type: 3}
-  m_PrefabInstance: {fileID: 927695651700465332}
-  m_PrefabAsset: {fileID: 0}
---- !u!61 &6126253873170303355
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9212733898241907142}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 375
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.39}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 1.5, y: 2}
-    newSize: {x: 1.5, y: 2}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.7, y: 0.7}
-  m_EdgeRadius: 0
