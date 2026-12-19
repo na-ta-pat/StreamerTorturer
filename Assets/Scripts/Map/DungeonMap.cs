@@ -15,6 +15,7 @@ public class DungeonMap : MonoBehaviour // only currentRoom is active
         roomTrigger = FindObjectsByType<RoomTrigger>(FindObjectsInactive.Include,FindObjectsSortMode.None);
         fillTriggerMap();
         foreach(var r in allRooms)if(r.bounds.Contains(GameManager.Instance.playerPos)&&r.gameObject.activeInHierarchy)currentRoom = r;
+        if(currentRoom==null)currentRoom=GameManager.Instance.initRoom;
         var copies = new GameObject("Room copies (resetOnDeath)");
         copies.SetActive(false);
         foreach(var r in allRooms)r.Copy(copies.transform);
@@ -70,6 +71,9 @@ public class DungeonMap : MonoBehaviour // only currentRoom is active
     public void switchRoom(RoomTrigger trigger){
         currentRoom = trigger.pairRoomTriger.transform.parent.GetComponent<DungeonRoom>();
         currentRoom.gameObject.SetActive(true);
+        var entered = trigger.pairRoomTriger.GetComponent<Collider2D>().bounds;
+        foreach(var d in currentRoom.GetComponentsInChildren<Door>())
+            if(d.GetComponentInChildren<Collider2D>() is Collider2D c && c.bounds.Intersects(entered))d.OpenNow(); // a door on the way in: not stuck in it
         trigger.transform.parent.gameObject.SetActive(false);
         foreach(var p in FindObjectsByType<Player>(FindObjectsSortMode.None))p.roomEntryPos = p.transform.position;
         SoundPlayer.instance.UpdateMusic();
